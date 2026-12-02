@@ -52,7 +52,7 @@ claude
 ./내_이력서.pdf 로 모의 면접 봐줘
 ```
 
-그러면 면접관이 **시간(30분·1시간) / 모드(워밍업·표준·심화) / 피드백 방식**을 물어봅니다. 답하고 `시작`이라고 하면 한 질문씩 면접이 시작됩니다. 끝나면 세션 노트가 `interview-notes/`에 저장되고, 별점·판정 리포트가 채팅에 출력됩니다.
+그러면 면접관이 **시간(30분·1시간) / 모드(워밍업·표준·심화) / 피드백 방식**을 물어봅니다. 답하고 `시작`이라고 하면 한 질문씩 면접이 시작됩니다. 끝나면 세션 노트가 `interview-notes/`에 저장되고, 별점·판정 리포트가 채팅에 출력됩니다. 이어서 리포트와 같은 내용이 **GoodNotes 복습용 PDF 2개**(질문별 피드백·개념 노트)로 `interview-notes/goodnotes/`에 만들어집니다. PDF를 만들려면 Python 3과 Chrome·Chromium·Edge 중 하나가 필요하고, 원하지 않으면 면접 전에 "PDF는 빼 주세요"라고 하면 됩니다.
 
 > 처음이라면 **1시간 · 표준 모드 · 끝나고 한번에**를 추천합니다. 질문이 얕게 느껴졌다면 다음 번에 **심화**로 올리세요.
 
@@ -103,6 +103,7 @@ AI  : 세션 노트를 interview-notes/에 저장했습니다.
 | **이런 분께** | Claude Code에서 한 줄로 설치·업데이트하고 싶습니다 | 터미널 없이 웹/데스크톱 앱만 씁니다 | 일단 써보고, 내용도 고쳐보고 싶습니다 | 어느 프로젝트에서든 부르고 싶습니다 |
 | **필요한 것** | Claude Code (Codex 미지원) | claude.ai 계정 | git + Claude Code 또는 Codex | 〃 |
 | **세션 노트 누적** | ✅ 실행한 폴더 | 제한적 (아래 주의 참조) | ✅ 저장소의 `interview-notes/` | ✅ 실행한 폴더 |
+| **GoodNotes 복습 PDF** | ✅ (Chrome 계열 브라우저 필요) | ❌ 셸이 없어 생략 | ✅ (Chrome 계열 브라우저 필요) | ✅ (Chrome 계열 브라우저 필요) |
 | **업데이트** | `/plugin marketplace update` | 새 릴리스를 다시 업로드 | `git pull` 하면 즉시 반영 | 원본을 다시 복사 |
 
 > **Claude Code만 쓴다면 방법 D(플러그인)**가 가장 간편합니다 — 등록·설치가 각각 한 줄이고 업데이트도 명령 하나입니다. **Codex를 쓰거나 스킬 내용을 직접 고치고 싶다면 방법 B**를 권합니다. 어느 쪽이든 세션 노트가 쌓여야 `interview-retro`의 환류 루프가 제대로 돌아갑니다.
@@ -367,6 +368,7 @@ Codex       ──> .agents/skills/mock-interview/SKILL.md ─┘
 | `skills/*/SKILL.md` | 스킬의 실행 조건과 핵심 워크플로 | 해당 스킬이 활성화될 때 |
 | `skills/*/references/` | 질문 설계 가이드·CS 질문은행 같은 상세 지식 | `SKILL.md`의 절차상 필요할 때 |
 | `skills/*/assets/` | 세션 노트·피드백 양식·평가자 지침 | 기록이나 평가 단계에서 필요할 때 |
+| `skills/mock-interview/scripts/` | 복습 PDF를 그리는 스크립트 | 5단계에서 스킬이 실행할 때 |
 | `interview-notes/` | 이전 면접의 증거와 다음 면접으로 넘길 개념 | 스킬이 이전 기록을 확인하거나 새 기록을 저장할 때 |
 | `README.md` | 사람을 위한 설치·사용·유지보수 문서 | 런타임 지침으로 자동 적용되지 않음 |
 | `dist/` | claude.ai 업로드와 릴리스용 ZIP | 실행 중에는 읽지 않음 |
@@ -393,11 +395,15 @@ skills/                            # 벤더 중립 단일 원본
 │  │  ├─ question-design-guide.md      # 어디를 물을지 (JD 5슬롯 · PSR · 트리거 → 프로젝트×소주제)
 │  │  ├─ depth-ladder.md               # 얼마나 깊이 팔지 (주제별 L3/L4/L5·대안 카드)
 │  │  ├─ toss-patterns.md              # 어떻게 파고들지 (토스 계열 면접 관찰: 꼬리질문 단계·평가 신호)
-│  │  └─ backend-cs-question-bank.md
+│  │  ├─ backend-cs-question-bank.md
+│  │  └─ goodnotes-pdf.md              # 복습 PDF 데이터 형식·작성 규칙 (5단계)
+│  ├─ scripts/
+│  │  └─ goodnotes_pdf.py              # 회차 데이터 → 질문별 피드백·개념 노트 PDF
 │  └─ assets/
 │     ├─ session-notes-template.md
 │     ├─ feedback-template.md
 │     ├─ scoring-rubric.md
+│     ├─ goodnotes-round-template.py   # 복습 PDF 회차 데이터 빈 틀
 │     └─ evaluators/
 │        ├─ technical.md
 │        ├─ communication.md
@@ -423,6 +429,8 @@ interview-notes/                   # 세 스킬의 공용 기록이 쌓이는 �
                                    #   {지원자}_{날짜}_prep.md     (interview-prep 예습 시트)
                                    #   {지원자}_{날짜}_session.md  (mock-interview 세션 노트)
                                    #   {지원자}_{날짜}_retro.md    (interview-retro 회고 노트)
+                                   #   goodnotes/rounds/*.py       (mock-interview 복습 PDF 회차 데이터)
+                                   #   goodnotes/{N}회차/*.pdf      (질문별 피드백·개념 노트 PDF)
                                    #   실명·개인정보가 담기므로 통째로 gitignore (클론하면 없음)
 ```
 

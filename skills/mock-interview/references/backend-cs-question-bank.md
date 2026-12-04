@@ -17,6 +17,22 @@
 8. 카드에 **대체 적용형 꼬리질문**이 있으면 기본 질문 뒤 적용형과 대체 적용형 중 하나만 고른다. 둘을 모두 물어 한 개념당 2문제 제한을 넘기지 않는다.
 9. **심화 꼬리질문은 심화 모드에서만, 그것도 조건부로 쓴다.** 지원자가 기본 질문과 적용형 꼬리질문을 **모두 정확히 방어했을 때만** 한 번 더 던져 개념당 최대 3문제로 간다. 워밍업·표준 모드에서는 쓰지 않고, 앞 두 질문에서 흔들린 개념에도 쓰지 않는다(몰아붙이는 게 목적이 아니라 상한을 확인하는 게 목적이다).
 10. 심화 꼬리질문은 대부분 **실패 조건·운영 판단(L4~L5)**을 묻는다. 정답을 못 맞혀도 감점 폭을 크게 두지 말고, **어디까지 추론했는지**를 기록한다.
+11. 카드의 질문에 물음이 둘이면 앞 물음만 묻고, 뒤 물음은 답에서 빠졌을 때 다음 턴에 묻는다(SKILL.md 한 턴 한 질문). 이 두 턴은 문제 수 한도에서 한 문제로 센다.
+12. (보충 구간) 한 개념의 두 번째 질문은 가능하면 앞 소주제에서 **지원자가 직접 말한 시스템**으로 되돌려 묻는다. 카드의 적용형 문장 대신 "앞에서 말씀하신 {지원자가 말한 기능}은 그럼 어떤 격리 수준에서 돌았죠?"처럼 바꾸고, 지원자가 말하지 않은 구성·수치는 넣지 않는다. 맞닿는 시스템이 없으면 카드의 적용형을 쓴다. 정의는 맞히면서 자기 시스템에는 대지 못하는 경우를 가려내야 보충이 정의 퀴즈로 끝나지 않기 때문이다.
+
+### 보충 구간 진행
+
+> mock-interview SKILL.md 2-B에서 옮긴 진행 규칙이다(mock 전용). 모의면접에서 보충하기로 했을 때 따른다.
+
+- 30분 면접은 한 개념을 골라 **기본 원리 1문제 + 적용·반례 1문제**, 총 2문제를 묻는다.
+- 1시간 면접은 서로 다른 영역의 개념 최대 2개를 골라 개념당 1~2문제, 총 3~4문제 이내로 묻는다.
+- 보충 구간에는 이력서 소주제의 깊이 사다리를 그대로 적용하지 않는다. 한 개념당 최대 2문제로 제한한다.
+- **심화 모드일 때만** 예외로, 지원자가 기본 질문과 적용형 꼬리질문을 모두 정확히 방어했다면 질문은행 카드의 **심화 꼬리질문**을 한 번 더 던질 수 있다(개념당 최대 3문제). 잘 답하지 못한 개념에는 쓰지 않는다.
+- 정의 암기로 끝내지 말고 두 번째 질문은 장애, 동시 요청, 성능 저하 또는 잘못된 설계 같은 짧은 실무 상황으로 묻는다.
+- 앞선 질문(하강 질문 포함)에서 이미 충분히 답한 개념은 다시 묻지 않는다.
+- 경력 1년 미만에는 정의와 단순 적용을, 경력 1~3년에는 내부 원리·반례·트레이드오프를 중심으로 묻는다.
+- 질문은 질문은행의 문장을 그대로 읽기보다 지원자의 스택과 답변 수준에 맞춰 자연스럽게 바꾼다.
+- 일반 면접과 마찬가지로 한 번에 질문 하나만 묻고, 정답이나 평가를 미리 알려주지 않는다.
 
 ## 정확성 원칙
 
@@ -31,6 +47,56 @@
 - **경력 1~3년**: 내부 원리, 실패 사례, 대안과 트레이드오프까지 확인한다.
 - **JD 특화**: 금융·결제는 정합성·멱등성·동시성을, 트래픽 중심 서비스는 캐시·풀·네트워크·쿼리를 우선한다.
 - **면접 모드**: 워밍업은 기본 질문 위주로 가볍게, 표준은 기본 + 적용형, 심화는 잘 방어한 개념에 한해 심화 꼬리질문까지 간다.
+
+## 출발 단어 색인
+
+지원자가 이력서나 답에서 **실제로 쓴 단어**에서 어느 카드로 내려갈지 찾는 표다. 1단계 CS 재료 준비 때는 이력서·JD에서, 면접 중에는 방금 들은 답에서 단어를 찾는다. 한 단어에 카드가 여럿 걸려 있어도 그 답에서 이어지는 카드 하나만 고르고, 지원자가 쓰지 않은 기술의 카드는 꺼내지 않는다(`depth-ladder.md` 카드 사용 규칙 3). 질문은행 카드는 원리 하강·보충 구간의 질문 재료, depth-ladder 카드는 이력서 소주제를 L3~L5로 팔 때의 지형도다. 표에 없는 단어는 `depth-ladder.md` 「사다리에 없는 주제를 만났을 때」의 생성 원칙으로 만든다.
+
+| 지원자가 말한 단어 | 질문은행 카드 | depth-ladder 카드 |
+|---|---|---|
+| self-invocation, `@Transactional` 경계 | SPRING-02 | 19 |
+| 전파, `REQUIRES_NEW`, 롤백 규칙, 예외를 잡고 넘김 | SPRING-03 | 19 |
+| `readOnly`, 읽기 전용 트랜잭션, 읽기 복제본 라우팅 | — | 19, 5(L5) |
+| `@TransactionalEventListener`, 커밋 후 이벤트, `AFTER_COMMIT` | — | 19, 7(대안) |
+| AOP, 프록시 | SPRING-01 | — |
+| Bean, DI, 싱글톤 필드 상태 | SPRING-04 | — |
+| 격리 수준, MVCC, 동시 수정 | DB-01 | 3 |
+| `FOR UPDATE`, 비관적·낙관적 락, version, 조건부 UPDATE | DB-02 | 3, 17 |
+| 데드락, 락 대기 | DB-03 | 3, 17 |
+| 인덱스, 실행 계획, 느린 쿼리 | DB-04 | 5 |
+| HikariCP 풀 크기, 커넥션 획득 대기 | DB-05 | 6 |
+| 유니크 제약, 중복 가입·중복 INSERT | DB-06 | 13, 17 |
+| JOIN, 일대다 페이지네이션 | DB-07 | 4 |
+| 정규화, 반정규화, 집계 테이블 | DB-08 | 5 |
+| SQL Injection, 동적 정렬·검색 조건 | DB-09 | — |
+| 영속성 컨텍스트, 변경 감지, flush | JPA-01 | 4 |
+| N+1, fetch join, 연관 조회 | JPA-02 | 4 |
+| 지연 로딩, OSIV | JPA-03 | 4 |
+| 제네릭 / String / `equals`·`hashCode`, HashMap | JAVA-01 / JAVA-02 / JAVA-03 | — |
+| OOM, OOMKilled, JVM 메모리 영역, GC 정지, 누수 | JAVA-04 | 18 |
+| 스레드 풀, `@Async`, `CompletableFuture`, 큐 적체 | JAVA-05, CONC-03 | 6 |
+| 경쟁 조건, `volatile`, Atomic | CONC-01 | 3 |
+| 세마포어, 동시 호출 제한, 레이트 리미터 | CONC-02 | 15 |
+| 이벤트 루프, 백프레셔, WebFlux·Netty | CONC-04 | 6 |
+| 타임아웃(connect·read), 외부 API 지연, keep-alive | NET-03 | 6, 8, 14 |
+| HTTP 메서드, 재시도, 멱등 키 | NET-01 | 8, 13 |
+| 결제 연동, PG, 결과 불명 | NET-01 | 16 |
+| 캐시 헤더, ETag, CDN | NET-02 | 8 |
+| Redis, 캐시, TTL, cache-aside, stampede | CACHE-01 | 1 |
+| Redis 복제, Sentinel, Cluster, 장애 전환, RDB·AOF | CACHE-01(대체 적용형 · 지속성만) | 1 |
+| `SET NX` 락, Redisson, 락 만료 | CONC-02(심화) | 3, 1, 17 |
+| Kafka, `acks`, ISR, 복제 계수, 멱등 프로듀서 | MSG-01 | 7 |
+| 컨슈머 그룹, 리밸런싱, 오프셋 커밋, 중복 소비 | MSG-01(심화) | 7 |
+| Outbox, CDC, Redis Streams | — | 7, 14 |
+| MSA, 서비스 분리, Saga, 분산 트랜잭션 | DIST-01(일관성 관점만) | 12, 14 |
+| CAP, 결과적 일관성, 복제 지연, read-after-write | DIST-01 | 1, 5, 12 |
+| 서킷 브레이커, 폴백, Resilience4j | — | 15 |
+| 예약, 슬롯, 재고 차감 | DB-02, DB-06 | 17 |
+| 대량 배치, 청크 커밋, 재시작 지점 | — | 11 |
+| 배포, 무중단, graceful shutdown | — | 9 |
+| 모니터링, p99, 알람 | — | 10 |
+| JWT, 세션, 인증·인가 | SEC-01 | 2 |
+| NoSQL, 저장소 선택 | ARCH-01 | — |
 
 ---
 
@@ -277,6 +343,16 @@
 - **좋은 답변 신호**: 주소 공간과 스레드별 실행 상태, 스케줄링, blocking에 따른 스레드 점유, 제한된 풀·비동기 I/O·타임아웃을 함께 본다.
 - **아쉬운 답변 신호**: 비동기면 항상 새 스레드가 필요 없거나 항상 더 빠르다고 답한다.
 
+### CONC-04 논블로킹 이벤트 루프와 백프레셔
+
+- **기본 질문**: 요청마다 스레드를 붙이는 서버와 달리, 이벤트 루프 기반 논블로킹 서버(WebFlux·Netty 등)는 적은 수의 스레드로 많은 동시 요청을 받을 수 있습니다. 그게 가능한 이유는 무엇인가요?
+- **적용형 꼬리질문**: 논블로킹 핸들러 안에서 JDBC 조회처럼 블로킹되는 호출을 그대로 부르면 어떤 일이 생기나요?
+- **대체 적용형 꼬리질문**: 데이터를 내보내는 쪽이 받는 쪽보다 빠를 때, Reactive Streams는 이 속도 차이를 어떤 방식으로 조절하나요?
+- **심화 꼬리질문** *(심화 모드 전용)*: 외부에서 밀려 들어오는 이벤트처럼 속도를 늦출 수 없는 원천이라면 백프레셔 신호가 통하지 않습니다. 그 지점에서는 무엇을 결정해야 하나요?
+- **좋은 답변 신호**: 요청당 스레드 모델은 I/O를 기다리는 동안에도 스레드를 쥐지만, 논블로킹 모델은 기다리는 동안 스레드를 놓고 준비된 이벤트만 소수의 고정 스레드(이벤트 루프)가 처리한다는 점을 설명한다. 그래서 이벤트 루프 스레드에서 블로킹 호출을 하면 그 스레드가 맡은 다른 요청까지 함께 멈추며, 블로킹 호출을 `fromCallable`로 감싸 `subscribeOn(Schedulers.boundedElastic())`로 옮기거나(이후 처리는 `publishOn`) 논블로킹 드라이버를 쓴다는 점을 안다. 논블로킹의 이점은 대개 더 빠른 응답이 아니라 적은 스레드·메모리로 동시성을 늘리는 것이라는 점, 블로킹 JDBC·JPA가 중심인 서비스라면 요청당 스레드 모델이 더 단순할 수 있다는 점을 말한다. 대체 질문에서는 구독자가 `request(n)`으로 받을 수 있는 양을 알리고 발행자는 요청받은 것보다 많이 보내지 않는다는 규약을 설명하고, 심화에서는 늦출 수 없는 원천에서는 버퍼링(상한)·버림·실패 중 하나를 정하고 그 손실을 어떻게 알아챌지까지 말한다.
+- **아쉬운 답변 신호**: 비동기·논블로킹이면 무조건 빠르다고 하거나, 이벤트 루프 안의 블로킹 호출을 문제로 보지 않는다. 백프레셔를 큐 크기 설정 하나로만 설명하거나, 상한 없는 버퍼를 해법으로 제시한다.
+- **출처**: Spring WebFlux 개요(동시성 모델·백프레셔·적용 판단) https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html · Reactive Streams 명세 https://github.com/reactive-streams/reactive-streams-jvm/blob/master/README.md
+
 ### CACHE-01 캐시 전략과 무효화
 
 - **기본 질문**: cache-aside의 읽기와 쓰기 흐름, 그리고 DB와 캐시가 어긋날 수 있는 시점을 설명해 주세요.
@@ -308,6 +384,30 @@
 
 ---
 
+## 8. 메시징·분산
+
+### MSG-01 Kafka 전달 보장: acks, ISR, min.insync.replicas
+
+- **기본 질문**: Kafka 프로듀서의 `acks`를 0, 1, all로 두었을 때, 프로듀서가 "전송 성공"으로 보는 시점은 각각 어떻게 다른가요?
+- **적용형 꼬리질문**: 복제 계수가 3인 토픽에서 팔로워 둘이 뒤처져 ISR에서 빠졌습니다. 이 상태에서 `acks=all`로 보낸 쓰기는 어떻게 되나요?
+- **대체 적용형 꼬리질문**: 프로듀서가 응답을 못 받고 재전송하면 같은 메시지가 두 번 기록될 수 있습니다. 브로커는 이 중복을 어떻게 걸러 내나요?
+- **심화 꼬리질문** *(심화 모드 전용)*: 프로듀서 쪽 중복은 막았는데도 컨슈머가 같은 메시지를 두 번 처리했습니다. 어떤 경로로 그럴 수 있나요?
+- **좋은 답변 신호**: `acks=0`은 응답을 기다리지 않고, `1`은 리더의 기록만, `all`은 그 시점 ISR 전원의 확인을 기다린다는 점을 구분한다. ISR이 전체 복제본이 아니라 리더를 따라오고 있는 복제본 묶음이라는 점, 그래서 ISR이 줄면 `all`의 보장도 함께 약해지고 `min.insync.replicas`가 그 하한을 정해 하한보다 작으면 쓰기를 거절한다(유실 대신 가용성을 내준다)는 점을 연결한다. 적용형에서는 `min.insync.replicas` 값에 따라 결과가 갈린다는 것을 안다(기본 1이면 리더 혼자 받아도 성공, 2면 거절). 대체 질문에서는 프로듀서 ID와 시퀀스 번호로 브로커가 재전송을 걸러 내며 그 범위가 한 프로듀서 세션이라는 점을 말한다. 심화에서는 처리 후 오프셋 커밋 전의 장애, `max.poll.interval.ms` 초과로 인한 리밸런스, 앱 재시작 후 재발행 같은 소비 쪽 중복 경로와 소비자 멱등을 말한다.
+- **아쉬운 답변 신호**: `acks=all`을 "모든 브로커가 받았다"로 설명한다. `min.insync.replicas`를 복제 계수와 같은 개념으로 본다. 멱등 프로듀서나 트랜잭션만 켜면 외부 DB 반영까지 정확히 한 번이 된다고 단정한다.
+- **출처**: Kafka 설계 문서(복제·커밋·멱등 전송) https://kafka.apache.org/43/design/design/ · 토픽 설정 `min.insync.replicas`·`unclean.leader.election.enable` https://kafka.apache.org/43/generated/topic_config.html · 프로듀서 설정 https://kafka.apache.org/43/generated/producer_config.html · 컨슈머 설정 https://kafka.apache.org/43/generated/consumer_config.html
+
+### DIST-01 CAP와 일관성·가용성의 선택
+
+- **기본 질문**: CAP에서 말하는 일관성과 가용성은 각각 무엇을 뜻하며, 네트워크 분할이 생기면 왜 둘을 함께 지킬 수 없나요?
+- **적용형 꼬리질문**: 주 DB와 읽기 복제본 사이 복제가 비동기인 구성에서, 사용자가 방금 바꾼 값이 다음 화면에서 예전 값으로 보였습니다. 이 현상을 일관성 관점에서 어떻게 설명하시겠어요?
+- **대체 적용형 꼬리질문**: 네트워크 분할이 없는 평상시에도 복제 시스템은 일관성과 무엇을 맞바꾸게 되나요?
+- **심화 꼬리질문** *(심화 모드 전용)*: 동료가 "우리 저장소는 CP라서 장애가 나도 데이터가 안전하다"고 말했습니다. 이 말에서 빠진 것은 무엇인가요?
+- **좋은 답변 신호**: CAP의 일관성은 모든 읽기가 가장 최근에 완료된 쓰기를 보는 것(선형화 가능성)이고 ACID의 C와 다르다는 점, 가용성은 장애가 나지 않은 노드가 받은 모든 요청에 응답하는 것이라는 점을 구분한다. 분할 중에는 최신 값을 확인할 수 없는 노드가 응답을 거부하거나(일관성) 옛 값으로라도 응답하는(가용성) 선택을 해야 한다는 점, 그리고 "셋 중 둘을 고른다"는 표현이 분할이 없을 때도 하나를 버리는 것처럼 오해를 준다는 점을 안다. 적용형에서는 자기가 쓴 값을 자기가 못 읽는(read-your-writes) 문제로 짚고, 쓴 직후 일정 시간 주 DB에서 읽기, 사용자 단위로 주 DB 고정, 복제본이 따라올 때까지 기다리기 같은 대응을 비용과 함께 비교한다. 대체 질문에서는 평상시에는 지연과 일관성을 맞바꾼다는 점(PACELC)을 말한다. 심화에서는 CP라는 이름이 분할 때의 동작만 말할 뿐 내구성·장애 전환 중 유실·설정이나 연산별 차이는 따로 확인해야 한다는 점을 짚는다.
+- **아쉬운 답변 신호**: "분산 시스템은 셋 중 둘을 고른다"로만 답하거나, 네트워크 분할을 피할 수 없는 분산 환경에서 CA를 선택지로 제시한다. CAP의 일관성을 트랜잭션 ACID의 일관성과 같은 것으로 설명한다. 제품 하나를 설정과 무관하게 CP 또는 AP로 못 박는다.
+- **출처**: Gilbert & Lynch, "Brewer's Conjecture and the Feasibility of Consistent, Available, Partition-Tolerant Web Services"(SIGACT News, 2002) https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf · Brewer, "CAP Twelve Years Later: How the 'Rules' Have Changed"(IEEE Computer, 2012) https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed · Abadi, "Consistency Tradeoffs in Modern Distributed Database System Design"(IEEE Computer, 2012) https://cs.umd.edu/~abadi/papers/abadi-pacelc.pdf
+
+---
+
 ## 정확성 확인용 공식 자료
 
 - Gyoogle 주제 목록(후보 발굴용, 정답 근거로 사용하지 않음): https://gyoogle.dev/blog/
@@ -336,3 +436,10 @@
 - Spring Cache Abstraction: https://docs.spring.io/spring-framework/reference/integration/cache.html
 - Redis persistence: https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/
 - HikariCP 설정과 풀 동작: https://github.com/brettwooldridge/HikariCP
+- Redis 복제·Sentinel·Cluster 장애 전환과 쓰기 유실: https://redis.io/docs/latest/operate/oss_and_stack/management/replication/, https://redis.io/docs/latest/operate/oss_and_stack/management/sentinel/, https://redis.io/docs/latest/operate/oss_and_stack/reference/cluster-spec/
+- Kafka 설계(복제·커밋·멱등 전송): https://kafka.apache.org/43/design/design/
+- Kafka 토픽·프로듀서·컨슈머 설정: https://kafka.apache.org/43/generated/topic_config.html, https://kafka.apache.org/43/generated/producer_config.html, https://kafka.apache.org/43/generated/consumer_config.html
+- Kafka 3.0 프로듀서 기본값 변경(`acks=all`, 멱등): https://kafka.apache.org/39/getting-started/upgrade/
+- Spring WebFlux 동시성 모델과 백프레셔: https://docs.spring.io/spring-framework/reference/web/webflux/new-framework.html
+- Reactive Streams 명세: https://github.com/reactive-streams/reactive-streams-jvm/blob/master/README.md
+- CAP·PACELC: https://www.comp.nus.edu.sg/~gilbert/pubs/BrewersConjecture-SigAct.pdf, https://www.infoq.com/articles/cap-twelve-years-later-how-the-rules-have-changed, https://cs.umd.edu/~abadi/papers/abadi-pacelc.pdf

@@ -7,7 +7,7 @@ python3 -I <스킬>/scripts/goodnotes_pdf.py interview-notes/goodnotes/rounds/<�
 DOC_LABEL = "{표시 이름} · {N}회차 모의면접"        # 모든 쪽 머리말
 DATE = "{YYYY-MM-DD}"
 PDF_PREFIX = "{표시 이름}_{N}회차"                 # → {PDF_PREFIX}_질문별피드백.pdf, {PDF_PREFIX}_개념노트.pdf
-OUT_DIR = "{N}회차"                                # interview-notes/goodnotes/ 기준 출력 폴더
+OUT_DIR = "{지원자}_{N}회차"                                # interview-notes/goodnotes/ 기준 출력 폴더
 
 COVER_SUB = "{지원 포지션} 면접 연습 · {면접 재료(이력서·과제명)}"
 COVER_FACTS = [

@@ -7,7 +7,7 @@
 - 회차 데이터는 파이썬 모듈 하나다. 형식과 작성 규칙은 references/goodnotes-pdf.md,
   빈 틀은 assets/goodnotes-round-template.py에 있다. 이 파일은 그리기만 한다.
 - 결과물은 <root>/<OUT_DIR>/ 아래에 생긴다. root를 주지 않으면 데이터 파일이 있는 폴더의 상위 폴더다
-  (예: interview-notes/goodnotes/rounds/round6.py → interview-notes/goodnotes/).
+  (예: interview-notes/goodnotes/rounds/round{N}.py → interview-notes/goodnotes/).
     feedback.html, concepts.html, {PDF_PREFIX}_질문별피드백.pdf, {PDF_PREFIX}_개념노트.pdf
 - PDF는 Chrome·Chromium·Edge의 headless 인쇄로 만든다. 경로는 CHROME_PATH 환경변수가 있으면 그것을,
   없으면 흔한 설치 위치와 PATH에서 찾는다. 웹폰트(Pretendard, Nanum Pen Script)를 받으므로 네트워크가 필요하다.
